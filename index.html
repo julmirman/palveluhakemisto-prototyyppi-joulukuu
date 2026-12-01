@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palveluhakemisto – Turun työllisyysalue · prototyyppi v2.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<style>
+:root{
+  --navy:#182765; --navy-2:#24357a; --green:#01AF96; --green-dark:#00796B;
+  --green-10:#E6F7F4; --green-20:#CCEFEA; --navy-06:#F1F2F6; --navy-tint:#E8E9F0; --navy-tint-2:#DCDFE8; --peach:#F7B279; --oivallus:#B2E8CA; --grey:#E7E7E7; --osaaminen:#BDD6E5; --navy-10:#E8EAF2; --sand:#F5F3EE; --ink:#1A1F36; --muted:#4A5170;
+  --line:#D5D9E6; --bg:#FFFFFF; --expert:#EEEBFB; --expert-line:#6B5BD2;
+  --note:#FFD84D; --radius:14px;
+  --head:"Roboto",Arial,sans-serif; --body:"Roboto",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{overflow-x:clip;margin:0;font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.2;margin:0 0 .4em;color:var(--navy)}
+h1{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:700;letter-spacing:-.015em}
+h2{font-size:1.75rem;font-weight:700} h3{font-size:1.25rem;font-weight:700}
+a{color:var(--navy)} a:hover{color:var(--green-dark)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:1.25em;line-height:1;display:inline-block;vertical-align:-.2em;font-variation-settings:"FILL" 0}
+.ms{width:1em;overflow:hidden;white-space:nowrap;flex:none;text-transform:none;letter-spacing:0}
+.ms.fill{font-variation-settings:"FILL" 1}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:99;background:#fff;padding:8px 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* tags */
+.tag{display:inline-block;font:700 11px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;border:1.5px dashed currentColor;border-radius:4px;padding:4px 6px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.t-core{color:#5A6178}.t-custom{color:#1F5FBF}.t-lisa{color:#B3261E}.t-visio{color:#7A3FB8}
+/* header */
+header.site{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px)}
+.hbar{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.logo svg{width:30px;height:36px;fill:var(--green)}
+.logo:hover,footer .logo:hover{color:#fff;text-decoration:none}
+.logo b{font:700 16px/1.1 var(--head);display:block}
+.logo small{font:500 14px/1.2 var(--body);display:block}
+.hnav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hbtn{background:transparent;border:0;color:#fff;font:700 15px var(--body);text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.hbtn:hover{background:rgba(255,255,255,.1);color:#fff}
+.hbtn.outline{border:1.5px solid rgba(255,255,255,.6)}
+.count{background:var(--green);color:var(--navy);font:700 12px/1 var(--head);min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 5px}
+.count[data-n="0"]{background:rgba(255,255,255,.2);color:#fff}
+.langsel{position:relative}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;list-style:none;margin:0;padding:6px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.2);min-width:150px;z-index:50}
+.langmenu a{display:block;padding:10px 12px;color:var(--navy);text-decoration:none;font-weight:500;border-radius:4px}
+.langmenu a:hover{background:var(--navy-tint)}.langmenu a[aria-current="true"]{font-weight:700}
+.expertbar{background:var(--expert);color:var(--ink);font-size:15px;border-bottom:1px solid #D3CCF3}
+.expertbar .wrap{display:flex;gap:14px;align-items:center;min-height:44px;flex-wrap:wrap}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.6fr .4fr;gap:24px;padding-top:56px;padding-bottom:64px;position:relative}
+.hero h1{color:#fff}
+.hero p.lead{font-size:1.25rem;max-width:60ch;margin:0;color:#fff}
+.dots{fill:var(--green)}
+.hero .art{align-self:center;justify-self:end;width:min(340px,100%)}
+.search{display:grid;grid-template-columns:1.3fr 1fr auto;gap:16px;margin-top:32px;max-width:860px;align-items:end}
+.search label{display:block;font:700 16px var(--body);color:#fff;margin-bottom:8px}
+.search input,.search select{width:100%;height:56px;font:400 18px var(--body);padding:0 16px;border:2px solid #fff;border-radius:6px;color:var(--ink);background:#fff}
+.search input::placeholder{color:#5F6577}
+.search select{appearance:none;-webkit-appearance:none;padding-right:52px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23182864' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:24px}
+.search input:focus-visible,.search select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.search .btn.green{background:var(--green);border-color:var(--green);color:var(--navy)}
+.search .btn.green:hover{background:#67D0BF;border-color:#67D0BF}
+.btn{font:500 18px var(--body);border-radius:6px;min-height:48px;padding:10px 22px;border:2px solid var(--navy);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;line-height:1.2}
+.btn.lg{min-height:56px;padding:12px 26px}
+.btn.pri{background:var(--navy);color:#fff}.btn.pri:hover{background:var(--navy-2);color:#fff}
+.btn.pri .ms,.btn.sec .ms{font-size:24px}
+.btn.sec{background:#fff;color:var(--navy)}.btn.sec:hover{background:var(--navy-10)}
+.btn.sec[aria-pressed="true"]{background:var(--navy);color:#fff}
+.btn.small{min-height:44px;padding:8px 16px;font-size:16px}
+.search .btn{height:56px}
+/* sections */
+section.blk{padding:56px 0}
+.sec-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 24px;font-size:18px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.chip{display:flex;align-items:center;gap:16px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:6px;min-height:80px;padding:14px 20px;font:500 18px/1.3 var(--body);color:var(--ink);cursor:pointer}
+.chip:hover{background:var(--navy-10)}
+.chip .ms{color:var(--navy);font-size:30px;flex:none}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}.chip[aria-pressed="true"] .ms{color:#fff}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.topic{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:4px 16px;align-items:center;border:2px solid transparent;border-radius:6px;background:var(--navy-tint);padding:24px;text-decoration:none;color:var(--ink)}
+.topic .ms{font-size:36px;color:var(--navy);grid-row:1 / span 2;grid-column:1}
+.topic h3{margin:0;grid-column:2;align-self:end}
+.topic p{margin:0;font-size:17px;color:var(--muted);grid-column:2;align-self:start}
+.topic .arr{font-size:28px;grid-column:3;grid-row:1 / span 2}
+.topic:hover{background:var(--navy-tint-2);border-color:var(--navy)}
+.topic:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.topic:hover h3{text-decoration:underline}
+.promo{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--oivallus);color:var(--navy);border-radius:6px;padding:32px}
+.promo>.ms{font-size:40px;color:var(--navy);background:#fff;border-radius:50%;width:80px;height:80px;display:grid;place-items:center}
+.promo p{font-size:18px;color:var(--navy)}.promo h2{color:var(--navy)}
+.promo .btn.green{background:var(--green);border-color:var(--green);color:var(--navy)}.promo .btn.green:hover{background:#fff;border-color:#fff}
+.promo p{margin:4px 0 0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{border:2px solid transparent;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:8px;background:var(--navy-tint);position:relative}
+.card .cat{align-self:flex-start;font:500 15px/1.2 var(--body);color:var(--navy);background:var(--navy-10);border-radius:4px;padding:5px 10px;margin-right:52px}
+.card h3{margin:4px 0 0}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;font-size:17px;color:var(--muted)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+.cardact{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.favbtn{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;background:transparent;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--navy)}
+.favbtn .ms{font-size:32px}
+.favbtn:hover{background:var(--navy-tint-2)}
+.card .btn.sec,.svc-head .btn.sec{background:#fff;border-color:transparent}
+.card .btn.sec:hover,.svc-head .btn.sec:hover{border-color:var(--navy);background:#fff}
+.card .btn.sec[aria-pressed="true"],.svc-head .btn.sec[aria-pressed="true"]{background:var(--navy);color:#fff}
+.favbtn[aria-pressed="true"] .ms{font-variation-settings:"FILL" 1;color:var(--navy)}
+.ibtn{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font:600 14px var(--body);color:var(--navy);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ibtn:hover{border-color:var(--navy)}
+.ibtn[aria-pressed="true"]{background:var(--green-10);border-color:var(--green-dark)}
+.ibtn[aria-pressed="true"] .ms{font-variation-settings:"FILL" 1;color:#C2185B}
+.ibtn.kori[aria-pressed="true"] .ms{color:var(--green-dark)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:6px;padding:28px}
+.step b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;font:700 22px var(--head);margin-bottom:16px}
+/* service page */
+.crumbs{font-size:15px;padding:20px 0 0}.crumbs a{color:var(--navy)}
+.svc-head{background:var(--green-10);position:relative;overflow:hidden}
+.svc-head .wrap{padding-top:16px;padding-bottom:40px;position:relative}
+.svc-head svg.bg{position:absolute;right:24px;top:10px;width:180px;fill:var(--green);opacity:.85}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px;background:var(--navy-10);border-radius:var(--radius);padding:24px;margin:28px 0}
+.summary dt{font-weight:700;color:var(--navy);display:flex;gap:6px;align-items:center}
+.summary dd{margin:0;font-size:17px}
+.layout{display:grid;grid-template-columns:1fr 260px;gap:48px}
+.toc{position:sticky;top:96px;align-self:start;font-size:15px}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:3px solid var(--line);text-decoration:none}
+.toc a:hover{border-color:var(--green)}
+.content section{margin-bottom:36px}
+.info{border:2px solid var(--navy);border-radius:var(--radius);padding:20px 24px}
+.expertbox{background:var(--expert);border:2px solid var(--expert-line);border-radius:var(--radius);padding:20px 24px;margin-bottom:36px}
+.expertbox h2{color:#3A2B8C}
+ol.howto{padding:0;list-style:none;counter-reset:h}
+ol.howto li{counter-increment:h;position:relative;padding-left:52px;margin-bottom:18px}
+ol.howto li::before{content:counter(h);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:600}
+.related{background:#fff;border-top:1px solid var(--line);padding:48px 0}
+/* favourites view */
+.empty{text-align:center;border:2px dashed var(--line);border-radius:var(--radius);padding:48px 24px}
+.empty .ms{font-size:48px;color:var(--green-dark)}
+/* drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:#fff;z-index:60;box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .25s ease,visibility .25s;visibility:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.drawer.open{transform:none;visibility:visible}
+.scrim{position:fixed;inset:0;background:rgba(24,40,100,.4);z-index:55;display:none}.scrim.open{display:block}
+.dh{background:var(--navy);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:10px}
+.dh h2{color:#fff;margin:0;font-size:1.2rem}
+.dh .x{margin-left:auto}
+.db{padding:20px;overflow:auto;flex:1}
+.ditem{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ditem a{font-weight:700;text-decoration:none}
+.ditem small{display:block;color:var(--muted)}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:8px}
+textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:70px}
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;z-index:70;transition:transform .2s;font-weight:600}
+.toast.show{transform:translateX(-50%)}
+/* footer */
+footer.site{background:var(--navy);color:#fff;margin-top:0;position:relative;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding:48px 24px 32px;position:relative;z-index:1}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline;text-underline-offset:3px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer h3{color:#fff;font-size:1rem}
+footer .fart{position:absolute;right:-40px;bottom:-60px;width:260px;fill:var(--green);opacity:.9}
+footer .logo svg{width:36px;height:43px}footer .logo b{font-size:19px}footer .logo{gap:14px}
+footer .fbottom{padding:16px 24px;font-size:14px;opacity:.85;position:relative;z-index:1;display:flex;gap:16px;flex-wrap:wrap}
+.cookiebtn{background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0}.cookiebtn:hover{text-decoration:underline}
+/* annotations */
+.n{position:relative}
+.nb{display:none;position:absolute;z-index:30;top:-12px;left:-12px;width:28px;height:28px;border-radius:50%;background:var(--note);color:#111;font:700 13px/28px var(--head);text-align:center;border:2px solid #111;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.notes .nb{display:block}
+.notesbtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--note);border:2px solid #111;border-radius:999px;padding:10px 16px;font:700 14px var(--head);cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.notepanel{position:fixed;left:16px;bottom:76px;z-index:50;width:min(400px,calc(100% - 32px));max-height:60vh;overflow:auto;background:#FFF8D6;border:2px solid #111;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.45;display:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+body.notes .notepanel.open{display:block}
+.notepanel h3{color:#111;margin:0 0 4px;font-size:1rem}
+.notepanel .k{font:700 11px var(--head);text-transform:uppercase;letter-spacing:.06em;color:#7A5B00}
+.notepanel p{margin:6px 0 0}
+[hidden]{display:none!important}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:28px}
+  .hero .art{display:none}
+  .search{grid-template-columns:1fr}
+  .topics,.steps{grid-template-columns:1fr 1fr}
+  .layout{grid-template-columns:1fr}.toc{display:none}
+  .summary{grid-template-columns:1fr 1fr}
+  footer .fgrid{grid-template-columns:1fr}
+  .promo{grid-template-columns:1fr}
+  .hbtn .lbl{display:none}
+  .svc-head svg.bg{width:110px;opacity:.35}
+}
+@media (max-width:520px){.topics,.steps,.summary{grid-template-columns:1fr}}
+@media print{header.site,footer.site,.notesbtn,.notepanel,.actions,.cardact{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+html.locked body>*:not(#gate){display:none!important}
+#gate{display:none}
+html.locked #gate{display:grid;place-items:center;min-height:100vh;background:#182765;padding:24px}
+#gate form{background:#fff;border-radius:8px;padding:32px;width:min(420px,100%);font-family:"Roboto",Arial,sans-serif}
+#gate h1{font-size:1.6rem;margin:0 0 6px;color:#182765}
+#gate p{margin:0 0 20px;color:#4A5170;font-size:17px}
+#gate label{display:block;font-weight:700;margin-bottom:8px;color:#1A1F36}
+#gate input{width:100%;height:56px;font-size:18px;padding:0 16px;border:2px solid #1A1F36;border-radius:6px;margin-bottom:16px}
+#gate button{width:100%;min-height:56px;background:#182765;color:#fff;border:0;border-radius:6px;font:500 18px "Roboto",Arial,sans-serif;cursor:pointer}
+#gate button:hover{background:#24357a}
+#gate #gateErr{color:#B3261E;font-weight:700;min-height:1.4em;margin:-6px 0 12px!important}
+</style>
+<script>document.documentElement.classList.add("locked");try{if(sessionStorage.getItem("ph-ok")==="1")document.documentElement.classList.remove("locked")}catch(e){}</script>
+</head>
+<body class="notes">
+<div id="gate"><form id="gateForm" novalidate>
+<svg width="34" height="40" viewBox="0 0 1008 1204" aria-hidden="true" style="fill:#01AF96;margin-bottom:12px"><use href="#dots"/></svg>
+<h1>Palveluhakemisto</h1><p>Prototyyppi on tarkoitettu projektin osallistujille. Kirjoita salasana nähdäksesi sen.</p>
+<label for="gatePw">Salasana</label><input id="gatePw" type="password" autocomplete="current-password" required>
+<p id="gateErr" role="alert"></p>
+<button type="submit">Avaa prototyyppi</button></form></div>
+<a class="skip" href="#main">Siirry sisältöön</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dots" viewBox="0 0 1008 1204"><circle cx="860" cy="136" r="46"/><circle cx="834" cy="268" r="49"/><circle cx="692" cy="286" r="60"/><circle cx="794" cy="400" r="52"/><circle cx="648" cy="415" r="60"/><circle cx="498" cy="430" r="53"/><circle cx="346" cy="442" r="56"/><circle cx="744" cy="526" r="54"/><circle cx="592" cy="540" r="64"/><circle cx="436" cy="552" r="58"/><circle cx="274" cy="561" r="59"/><circle cx="682" cy="650" r="62"/><circle cx="524" cy="660" r="56"/><circle cx="360" cy="668" r="58"/><circle cx="610" cy="767" r="60"/><circle cx="444" cy="772" r="62"/><circle cx="272" cy="775" r="54"/><circle cx="174" cy="874" r="53"/><circle cx="527" cy="878" r="51"/><circle cx="354" cy="878" r="45"/><circle cx="254" cy="976" r="46"/><circle cx="435" cy="982" r="46"/><circle cx="145" cy="1064" r="51"/></symbol></svg>
+
+<header class="site">
+  <div class="wrap hbar">
+    <a class="logo n" href="#etusivu" aria-label="Turun työllisyysalue – Palveluhakemisto, etusivu">
+      <span class="nb" data-go="1">1</span>
+      <svg aria-hidden="true"><use href="#dots"/></svg>
+      <span><b>Turun<br>työllisyysalue</b></span>
+      <span style="border-left:1px solid rgba(255,255,255,.35);padding-left:12px"><small>Palvelu&shy;hakemisto</small></span>
+    </a>
+    <nav class="hnav n" aria-label="Päävalikko">
+      <span class="nb" data-go="2" style="left:-34px;top:8px">2</span>
+            <a class="hbtn" href="#suosikit"><span class="ms">favorite</span><span class="lbl">Suosikit</span> <span class="count" id="favCount" data-n="0" aria-live="polite">0</span></a>
+      <button class="hbtn" id="openKori" aria-controls="kori"><span class="ms">shopping_basket</span><span class="lbl">Palvelukori</span> <span class="count" id="koriCount" data-n="0" aria-live="polite">0</span></button>
+      <div class="langsel"><button class="hbtn" id="langBtn" aria-expanded="false" aria-controls="langMenu" aria-label="Kieli: Suomi">SUOMI <span class="ms">expand_more</span></button>
+        <ul id="langMenu" class="langmenu" hidden><li><a href="#" lang="fi" aria-current="true">Suomi</a></li><li><a href="#" lang="sv">Svenska</a></li><li><a href="#" lang="en">English</a></li></ul></div>
+      <button class="hbtn outline" id="loginBtn" aria-label="Kirjaudu asiantuntijana"><span class="ms">login</span><span class="lbl" id="loginLbl">Kirjaudu</span></button>
+    </nav>
+  </div>
+  <div class="expertbar" id="expertbar" hidden>
+    <div class="wrap"><span class="ms">badge</span> Olet kirjautunut asiantuntijana. Näet myös asiantuntijoille tarkoitetut tiedot.
+      <label style="margin-left:auto;display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="hideExpert"> Piilota asiantuntijatiedot (asiakasnäkymä)</label><span class="tag t-lisa">Optio</span></div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ETUSIVU -->
+<div data-view="etusivu">
+  <div class="hero">
+    <div class="wrap">
+      <div class="n"><span class="nb" data-go="3">3</span>
+        <h1>Löydä tilanteeseesi sopiva palvelu</h1>
+        <p class="lead">Työllisyys-, koulutus- ja kuntoutuspalvelut Turun työllisyysalueen 23 kunnasta samassa paikassa.</p>
+        <form class="search" role="search" onsubmit="location.hash='haku';return false">
+          <div><label for="q">Mitä etsit?</label><input id="q" list="svcList" placeholder="Esim. työkokeilu, palkkatuki, kurssi"><datalist id="svcList"></datalist></div>
+          <div><label for="kunta">Kotikunta</label><select id="kunta"><option>Kaikki kunnat (23)</option><option>Turku</option><option>Raisio</option><option>Kaarina</option><option>Naantali</option><option>Lieto</option><option>Paimio</option></select></div>
+          <button class="btn green lg" type="submit"><span class="ms">search</span>Hae</button>
+        </form>
+      </div>
+      <svg class="art dots" aria-hidden="true" viewBox="0 0 1008 1204"><use href="#dots"/></svg>
+    </div>
+  </div>
+
+  <section class="blk"><div class="wrap">
+    <div class="sec-h"><h2>Mikä kuvaa tilannettasi?</h2><span class="tag t-custom">Custom · validoidaan</span></div>
+    <p class="sub">Valitse yksi tai useampi. Näytämme palvelut, jotka sopivat valitsemiisi tilanteisiin.</p>
+    <div class="chips" id="chips"></div>
+    <p style="margin-top:20px"><a class="btn pri" href="#haku">Näytä sopivat palvelut <span class="ms">arrow_forward</span></a></p>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><h2>Selaa palveluita aiheittain</h2><span class="tag t-core">Core</span></div>
+    <p class="sub">Valitse aihe, niin näet siihen liittyvät palvelut.</p>
+    <div class="topics" id="topics"></div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap n"><span class="nb" data-go="6">6</span>
+    <div class="promo">
+      <span class="ms" aria-hidden="true">rocket_launch</span>
+      <div><h2 style="margin:0">Kiinnostaako yrittäjyys?</h2>
+        <p>Saat maksutonta neuvontaa yrityksen perustamiseen, yritysidean kehittämiseen ja jatkajan löytämiseen.</p></div>
+      <a class="btn pri lg" href="#haku">Yrittäjän palvelut <span class="ms">arrow_forward</span></a>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:8px">Media ja teksti -lohko <span class="tag t-core">Core</span> · linkki Business Turun alkavan yrittäjän palveluihin</p>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><h2>Usein haetut palvelut</h2><span class="tag t-lisa">Lisätyö · suosikit</span><span class="tag t-visio">Visio · kori</span></div>
+    <p class="sub">Tallenna palvelu suosikiksi <span class="ms" aria-hidden="true">favorite</span> tai kokoa palveluita koriin <span class="ms" aria-hidden="true">add_shopping_cart</span> esimerkiksi asiakastapaamista varten.</p>
+    <div class="cards n" id="popular"><span class="nb" data-go="4">4</span></div>
+  </div></section>
+
+  <section class="blk" style="background:var(--osaaminen)"><div class="wrap">
+    <div class="sec-h"><h2>Näin palveluhakemisto toimii</h2><span class="tag t-core">Core</span></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Kerro tilanteesi tai hae</h3><p>Valitse tilanne, joka kuvaa sinua, tai kirjoita hakusana. Rajaa kotikunnan mukaan.</p></div>
+      <div class="step"><b>2</b><h3>Vertaile ja kokoa</h3><p>Jokaisessa palvelussa kerrotaan, kenelle se sopii. Tallenna kiinnostavat suosikkeihin.</p></div>
+      <div class="step"><b>3</b><h3>Hae palveluun</h3><p>Palvelusivu kertoo, miten haet ja keneen voit olla yhteydessä.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- HAKU -->
+<div data-view="haku" hidden>
+  <section class="blk"><div class="wrap">
+    <p class="crumbs" style="padding:0 0 12px"><a href="#etusivu">Etusivu</a> › Palvelut</p>
+    <div class="sec-h"><h1 style="font-size:2rem">Palvelut</h1></div>
+    <p class="sub" id="hakuSub">Näytetään kaikki palvelut. Rajausnäkymä suunnitellaan erikseen.</p>
+    <div class="cards" id="allCards"></div>
+  </div></section>
+</div>
+
+<!-- PALVELU -->
+<div data-view="palvelu" hidden>
+  <div class="svc-head">
+    <svg class="bg" aria-hidden="true" viewBox="0 0 1008 1204"><use href="#dots"/></svg>
+    <div class="wrap">
+      <p class="crumbs"><a href="#etusivu">Etusivu</a> › <a href="#haku">Työkokeilu ja valmentautuminen</a> › Työkokeilu</p>
+      <p style="font:600 13px var(--body);letter-spacing:.06em;color:var(--green-dark);margin:16px 0 4px">ESIMERKKIPALVELU · SISÄLTÖ TARKISTETAAN</p>
+      <h1>Työkokeilu</h1>
+      <p style="margin:0"><b>Järjestäjä:</b> Turun työllisyysalue · <b>Kunnat:</b> kaikki alueen 23 kuntaa</p>
+      <p><span style="background:#fff;border:1.5px solid var(--green-dark);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px"><span class="ms" style="color:var(--green-dark)">event_available</span> Haku auki 31.10. asti</span></p>
+      <div class="actions n"><span class="nb" data-go="7">7</span>
+        <a class="btn pri lg" href="#hae">Näin haet palveluun <span class="ms">arrow_downward</span></a>
+        <button class="btn sec" data-fav="tyokokeilu" aria-pressed="false"><span class="ms">favorite</span><span class="t">Lisää suosikkeihin</span></button>
+        <button class="btn sec" data-kori="tyokokeilu" aria-pressed="false"><span class="ms">add_shopping_cart</span><span class="t">Lisää koriin</span></button>
+        <button class="btn sec" onclick="window.print()"><span class="ms">print</span>Tulosta<span class="tag t-lisa" style="margin-left:4px">Jatkok.</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="summary">
+      <div><dt><span class="ms">group</span>Kenelle</dt><dd>Työttömälle työnhakijalle, joka haluaa kokeilla uutta alaa tai palata työelämään.</dd></div>
+      <div><dt><span class="ms">checklist</span>Osallistumisen ehdot</dt><dd>Olet työtön työnhakija ja työllisyysalueen asiakas.</dd></div>
+      <div><dt><span class="ms">euro</span>Maksaako?</dt><dd>Maksuton</dd></div>
+      <div><dt><span class="ms">apartment</span>Toteutustapa</dt><dd>Työpaikalla, 1–6 kuukautta</dd></div>
+      <div><dt><span class="ms">translate</span>Kieli</dt><dd>suomi, ruotsi, englanti</dd></div>
+      <div><dt><span class="ms">payments</span>Vaikuttaako tukeen?</dt><dd>Saat työttömyysetuutta ja kulukorvauksen. <a href="#tuki">Lue lisää</a></dd></div>
+    </dl>
+    <div class="layout">
+      <div class="content">
+        <div class="expertbox" data-expert hidden>
+          <div class="sec-h"><h2 style="font-size:1.3rem;margin:0"><span class="ms">lock</span> Asiantuntijan tiedot</h2><span class="tag t-custom">Custom · vain kirjautuneille</span></div>
+          <h3 style="color:#3A2B8C">Työohjeet</h3>
+          <ul><li>Tarkista ennen ohjausta, että työkokeilun tavoite on kirjattu suunnitelmaan.</li><li>Sopimus tehdään asiakkaan, työpaikan ja työllisyysalueen kesken ennen alkua.</li></ul>
+          <h3 style="color:#3A2B8C">SharePoint-ohjeet</h3>
+          <p style="margin:0"><a href="#">Työkokeilun prosessikuvaus ↗</a> · <a href="#">Sopimuspohja ↗</a> · <a href="#">Kulukorvauksen maksatus ↗</a></p>
+        </div>
+        <section id="kenelle"><h2>Kenelle palvelu sopii</h2><p>Työkokeilu sopii sinulle, jos</p><ul><li>haluat selvittää, sopiiko jokin ala tai työtehtävä sinulle</li><li>palaat töihin pitkän tauon jälkeen</li><li>haluat näyttää osaamisesi työnantajalle.</li></ul></section>
+        <section id="saat"><h2>Mitä saat</h2><ul><li>Pääset tekemään oikeaa työtä oikealla työpaikalla.</li><li>Saat palautetta osaamisestasi ja työkyvystäsi.</li><li>Saat todistuksen työkokeilusta.</li></ul></section>
+        <section id="tuki" class="info"><h2 style="font-size:1.3rem"><span class="ms">info</span> Vaikutus työttömyysturvaan</h2><p>Saat työkokeilun ajalta työttömyysetuutta, jos täytät sen saamisen ehdot. Lisäksi saat kulukorvausta jokaiselta päivältä, jona osallistut.</p><p style="margin:0"><b>Huomaa:</b> jos keskeytät työkokeilun ilman hyväksyttävää syytä, se voi vaikuttaa työttömyysetuuteesi.</p></section>
+        <section id="hae"><h2>Näin haet palveluun</h2>
+          <ol class="howto"><li><b>Ota yhteyttä asiantuntijaasi</b><br>Kerro, millaista alaa tai työtä haluaisit kokeilla.</li><li><b>Etsikää työkokeilupaikka</b><br>Voit ehdottaa paikkaa itse, tai asiantuntija auttaa sinua löytämään sen.</li><li><b>Tehkää sopimus</b><br>Sinä, työpaikka ja työllisyysalue allekirjoitatte sopimuksen.</li><li><b>Työkokeilu alkaa</b><br>Asiantuntija on yhteydessä sinuun kokeilun aikana ja sen lopussa.</li></ol>
+        </section>
+        <section id="yhteys"><h2>Yhteystiedot ja sijainti</h2><p><b>Turun työllisyysalue · Työllisyyspalvelut</b><br>[Katuosoite], Turku · [puhelinnumero] · [palveluajat]</p></section>
+        <p style="font-size:14px;color:var(--muted)"><span class="ms">update</span> Tieto: Suomi.fi · päivitetty 2.10.2026 · <a href="#">Näytä Suomi.fi-palvelussa</a></p>
+      </div>
+      <nav class="toc" aria-label="Tällä sivulla"><b style="font-family:var(--head);color:var(--navy)">Tällä sivulla</b>
+        <a href="#kenelle">Kenelle palvelu sopii</a><a href="#saat">Mitä saat</a><a href="#tuki">Vaikutus työttömyysturvaan</a><a href="#hae">Näin haet palveluun</a><a href="#yhteys">Yhteystiedot</a></nav>
+    </div>
+  </div>
+  <div class="related"><div class="wrap n"><span class="nb" data-go="8">8</span>
+    <div class="sec-h"><h2>Samankaltaisia palveluita</h2><span class="tag t-core">Artikkelinosto · omateema</span></div>
+    <p class="sub">Muut palvelut, joista voi olla sinulle hyötyä samassa tilanteessa.</p>
+    <div class="cards" id="related"></div>
+  </div></div>
+</div>
+
+<!-- SUOSIKIT -->
+<div data-view="suosikit" hidden>
+  <section class="blk"><div class="wrap n"><span class="nb" data-go="9">9</span>
+    <p class="crumbs" style="padding:0 0 12px"><a href="#etusivu">Etusivu</a> › Suosikit</p>
+    <div class="sec-h"><h1 style="font-size:2rem">Suosikkisi</h1><span class="tag t-lisa">Lisätyö · vaatimus 3.7</span></div>
+    <p class="sub" id="favSub"></p>
+    <div class="cards" id="favCards"></div>
+    <div class="empty" id="favEmpty"><span class="ms" aria-hidden="true">favorite</span><h2 style="font-size:1.3rem">Sinulla ei ole vielä suosikkeja</h2><p>Kun löydät kiinnostavan palvelun, valitse sydän <span class="ms" aria-hidden="true">favorite</span>. Palvelu tallentuu tänne.</p><a class="btn pri" href="#haku">Selaa palveluita</a></div>
+  </div></section>
+</div>
+</main>
+
+<!-- PALVELUKORI -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="kori" role="dialog" aria-modal="true" aria-labelledby="koriTitle" aria-hidden="true">
+  <div class="dh n"><span class="nb" data-go="10" style="left:8px;top:8px">10</span><span class="ms">shopping_basket</span><h2 id="koriTitle">Palvelukori</h2><button class="hbtn x" id="closeKori" aria-label="Sulje palvelukori"><span class="ms">close</span></button></div>
+  <div class="db">
+    <p id="koriIntro" style="margin-top:0"></p>
+    <div id="koriList"></div>
+    <div id="koriEmpty" class="empty" style="padding:28px 16px"><span class="ms" aria-hidden="true">add_shopping_cart</span><p>Kori on tyhjä. Lisää palveluita painikkeella <b>Lisää koriin</b>.</p></div>
+    <div id="koriNote" hidden><label for="note" style="font-weight:600;display:block;margin:16px 0 4px">Muistiinpano (valinnainen)</label><textarea id="note" placeholder="Esim. kysymykset, joita haluat esittää"></textarea></div>
+  </div>
+  <div class="df">
+    <button class="btn pri" id="shareKori"><span class="ms">link</span>Kopioi linkki listaan</button>
+    <button class="btn sec" onclick="window.print()"><span class="ms">print</span>Tulosta lista <span class="tag t-lisa">Jatkok.</span></button>
+    <button class="btn sec small" id="clearKori"><span class="ms">delete</span>Tyhjennä kori</button>
+    <p style="font-size:13px;color:var(--muted);margin:4px 0 0"><span class="tag t-visio" style="margin:0">Visio</span> Ei vaatimusmäärittelyssä. Kori ei tallennu: se on käytössä tämän käynnin ajan.</p>
+  </div>
+</aside>
+
+<footer class="site n"><span class="nb" data-go="11" style="left:12px;top:16px">11</span>
+  <div class="wrap fgrid">
+    <div>
+      <a class="logo" href="#etusivu"><svg aria-hidden="true"><use href="#dots"/></svg><span><b>Turun<br>työllisyysalue</b></span></a>
+      <p style="margin-top:16px;max-width:36ch;opacity:.9">Palveluhakemisto kokoaa työllisyys-, koulutus- ja kuntoutuspalvelut alueen 23 kunnasta.</p>
+      <p style="font-size:14px;opacity:.75">Palvelutiedot: Suomi.fi-palvelutietovaranto, täydennetty paikallisesti.</p>
+    </div>
+    <div><h3>Ota yhteyttä</h3><ul><li><a href="#">Yhteystiedot</a></li><li><a href="#">Asiointipisteet kunnittain</a></li><li><a href="#">Työllisyysalue turku.fi:ssä ↗</a></li></ul></div>
+    <div><h3>Tietoa sivustosta</h3><ul><li><a href="#">Saavutettavuusseloste</a></li><li><a href="#">Tietosuoja</a></li><li><button class="cookiebtn">Evästeasetukset</button></li></ul></div>
+  </div>
+  <svg class="fart" aria-hidden="true" viewBox="0 0 1008 1204"><use href="#dots"/></svg>
+  <div class="wrap fbottom"><span>© Turun työllisyysalue 2026</span><span>Facebook · LinkedIn · Instagram</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="notesbtn" id="notesBtn" aria-expanded="true">📝 Kommentit päällä/pois</button>
+<aside class="notepanel" id="notepanel" aria-label="Muutoskommentit"></aside>
+
+<script>
+const S=[
+ {id:"tyokokeilu",n:"Työkokeilu",c:"Työkokeilu ja valmentautuminen",d:"Kokeile alaa tai työtehtävää oikealla työpaikalla.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["tyoton","paluu"]},
+ {id:"valmennus",n:"Työnhakuvalmennus",c:"Työnhaku ja työpaikat",d:"Tukea CV:n, hakemuksen ja haastattelun valmisteluun.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["tyoton","cv"]},
+ {id:"palkkatuki",n:"Palkkatuki",c:"Työnhaku ja työpaikat",d:"Tuki, joka helpottaa työllistymistä työnantajalle.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["tyoton","paluu"]},
+ {id:"ohjaamo",n:"Ohjaamo",c:"Koulutus ja osaaminen",d:"Alle 30-vuotiaille ohjausta opiskeluun, työhön ja arkeen.",k:"Turku, Raisio, Kaarina",m:"Maksuton",tags:["nuori"]},
+ {id:"kuntoutus",n:"Ammatillinen kuntoutus",c:"Työkyky ja kuntoutus",d:"Kelan tukea, kun terveys rajoittaa työntekoa.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["tyokyky"]},
+ {id:"kotoutus",n:"Kotoutumiskoulutus",c:"Kotoutuminen ja kielet",d:"Suomen tai ruotsin opintoja ja ohjausta uudessa maassa.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["muutto"]},
+ {id:"starttiraha",n:"Starttiraha",c:"Yrittäjyys",d:"Tukea toimeentuloon yritystoiminnan alussa.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["yritys"]},
+ {id:"opiskelu",n:"Omaehtoinen opiskelu",c:"Koulutus ja osaaminen",d:"Opiskele ja säilytä työttömyysetuus tietyin ehdoin.",k:"Kaikki 23 kuntaa",m:"Maksuton",tags:["opiskelu","tyoton"]}
+];
+const CH=[["work_off","Olen työtön tai jäämässä työttömäksi","tyoton"],["person","Olen alle 30-vuotias","nuori"],["school","Haluan opiskella tai vaihtaa alaa","opiskelu"],["beach_access","Olen lomautettu","tyoton"],["flight_land","Muutin Suomeen","muutto"],["restart_alt","Palaan töihin pitkän tauon jälkeen","paluu"],["accessibility_new","Tarvitsen tukea jaksamiseen tai työkykyyn","tyokyky"],["description","CV ja työhakemus kaipaavat päivitystä","cv"]];
+const TP=[["Työnhaku ja työpaikat","Avoimet työpaikat, rekrytointitapahtumat ja tuki työnhakuun."],["Koulutus ja osaaminen","Kurssit, tutkinnot ja tuki alanvaihtoon."],["Työkokeilu ja valmentautuminen","Kokeile alaa tai työpaikkaa käytännössä."],["Työkyky ja kuntoutus","Tukea jaksamiseen, terveyteen ja työkykyyn."],["Yrittäjyys","Neuvontaa yrityksen perustamiseen ja yrittäjänä toimimiseen."],["Kotoutuminen ja kielet","Suomen ja ruotsin opinnot ja ohjaus uudessa maassa."]];
+const NOTES=[
+ ["Brändi: työllisyysalueen ilme","Core","Tummansininen #182765 ja vihreä #01AF96 työllisyysalueen elementeistä; pistekuvio vektoroitu brändielementistä. Turun keltainen ja kaarimuodot poistettu, jotta käyttäjä tietää olevansa työllisyysalueen palvelussa (palaute: ei sekoiteta Turun ja TTA:n brändejä). Vihreää ei käytetä tekstivärinä valkoisella (kontrasti); tekstissä tumma vihreä #00796B. Fontti v2.1: Roboto kuten alkuperäisessä TDS-pohjaisessa prototyypissä (vahvistetaan TDS:n typografiasivulta). Leipäteksti min. 17–18 px, sekundaariteksti #4A5170 (kontrasti n. 8:1)."],
+ ["Header: suosikit ja kori","Lisätyö / Visio","Navigaatio isoin kirjaimin; Kaikki palvelut -linkki poistettu (haku on etusivulla). Kielivalinta SUOMI-pudotusvalikkona, kielet omilla nimillään ja lang-attribuuteilla. KIRJAUDU-napin ruudunlukijanimi on edelleen Kirjaudu asiantuntijana (WCAG 2.5.3 nimi sisältää näkyvän tekstin). Vaatimus 6.5: headerissa linkki omiin suosikkeihin. Lukumäärä päivittyy ja ilmoitetaan ruudunlukijalle (aria-live). Palvelukori avautuu sivupaneeliin. Ikonit: Material Symbols Rounded (TDS)."],
+ ["Etusivun hero","Core","Tumma hero (työllisyysalueen navy) ja kenttien vaaleat versiot: valkoinen täyttö, ei taustalaatikkoa, 56 px korkeus, oma chevron 16 px reunasta. Hae-nappi vihreä #01AF96 navy-tekstillä: kontrasti 5,0:1 (AA) ja napin raja navy-taustaa vasten 5,0:1. Hover vaaleampi vihreä #67D0BF (7,5:1). Kuva korvattu brändin pistekuviolla, haku on näkymän pääelementti (vaatimus: etusivu ohjaa nopeasti hakuun). Mobiilissa kuvio piilotetaan ja haku nousee ensimmäiseksi. Hakukenttä ehdottaa palveluiden nimiä kirjoitettaessa (palaute: Mitä etsit -valikko)."],
+ ["Suosikki ja kori kortissa","Lisätyö 3.7 · 5 htp","Sydän on pelkkä ikoni kortin oikeassa yläkulmassa (48 px kosketusalue), valittuna täytetty tumma. Kori = TDS:n toissijainen nappi. Sydän = pysyvä tallennus (asiantuntija: WP-käyttäjän metatiedot; työnhakija: selain, huomioitava evästeselosteessa). Kori = tämän käynnin kokoelma. Painikkeissa aria-pressed, tila näkyy myös tekstinä eikä vain värinä."],
+ ["","",""],
+ ["Kiinnostaako yrittäjyys?","Core","Palautteen ehdotus: nosto Business Turun alkavan yrittäjän palveluihin. Toteutus Media ja teksti -lohkolla, ei custom-työtä. Pohja oivallusvärin vaalea #B2E8CA, teksti ja nappi navy #182765 (kontrasti yli 10:1). Tukee myös yrityksen jatkajaa etsiviä."],
+ ["Palvelusivun toimintorivi","Lisätyö / Jatkokehitys","Ensisijainen toiminto Näin haet palveluun pysyy tummana. Suosikki ja kori toissijaisina painikkeina, painettu tila navy-täytöllä + tekstinvaihto (Lisätty suosikkeihin). Tulostus on jatkokehitystä (9.6)."],
+ ["Samankaltaisia palveluita","Core","Vastaajan ehdotus kyselystä. Toteutetaan Omateeman artikkelinostolla metatietojen (tilanne, aihe) perusteella. Kiinnostaa myös asiantuntijaa palveluohjauksessa."],
+ ["Suosikit-näkymä","Lisätyö 3.7","Vaatimuksen mukaan korttilista, josta voi avata palvelun ja poistaa suosikin. Tyhjänä selkeä ilmoitus ja ohjaus hakemistoon. Kokeile: poista kaikki suosikit."],
+ ["Palvelukori","Visio · ei vaatimuksissa","Työpajan ehdotus: asiantuntija kokoaa palvelut asiakastapaamisen tueksi, asiakas valmistelee ne ennen yhteydenottoa. Jaetaan linkkinä (palvelut URL:ssa, ei henkilötietoja). Avoin kysymys johtoryhmälle: tarvitaanko erillinen kori, vai riittääkö suosikit + jaettava lista?"],
+ ["Suora footer","Core","Värit v2.1: navy #182765. Aiheet ja palvelukortit sama vaalea navy #E8E9F0 (10 %, hover #DCDFE8), yrittäjyys-nosto oivallus vaalea #B2E8CA, Näin toimii -osio vaalea osaaminen #BDD6E5. Kaikki tekstikontrastit ≥ 6,2:1. Täyttövärilaatikoissa ei ulkoviivaa: läpinäkyvä 2 px reuna näkyy Windowsin suurikontrastitilassa, hoverilla navy-reuna, fokuksessa navy-rengas. Tunnistettavuus nuolesta/otsikosta (WCAG 1.4.11 täyttyy). Tummat 2 px reunat hoitavat 3:1 rajakontrastin (WCAG 1.4.11). Aaltomuoto vaihdettu suoraan navy-alatunnisteeseen pistekuviolla, ei erotinviivoja; linkkien alleviivaus hoverilla. Sisältö vaatimuksen 6.5 mukaan: yhteystiedot, saavutettavuusseloste, tietosuoja, evästeasetukset, some."]
+];
+let fav=new Set(["tyokokeilu","ohjaamo"]), kori=new Set(), chips=new Set(), expert=false;
+const $=s=>document.querySelector(s);
+function card(s,noCat){return `<article class="card">${noCat?"":`<span class="cat">${s.c}</span>`}<h3${noCat?' style="padding-right:48px"':""}><a href="#palvelu">${s.n}</a></h3><p>${s.d}</p><div class="meta"><span><span class="ms">location_on</span> ${s.k}</span><span><span class="ms">euro</span> ${s.m}</span></div><button class="favbtn" data-fav="${s.id}" aria-pressed="false" aria-label="Suosikki: ${s.n}" title="Suosikki"><span class="ms">favorite</span></button><div class="cardact"><button class="btn sec small" data-kori="${s.id}" aria-pressed="false"><span class="ms">add_shopping_cart</span><span class="t">Lisää koriin</span><span class="sr"> ${s.n}</span></button></div></article>`}
+function render(){
+ const pop=$("#popular"),nb=pop.querySelector(".nb");pop.innerHTML="";pop.appendChild(nb);pop.insertAdjacentHTML("beforeend",S.slice(0,6).map(x=>card(x,true)).join(""));
+ let list=S; if(chips.size) list=S.filter(s=>s.tags.some(t=>chips.has(t)));
+ $("#allCards").innerHTML=list.map(card).join("");
+ $("#hakuSub").textContent=chips.size?`${list.length} palvelua valitsemiisi tilanteisiin.`:"Näytetään kaikki palvelut. Rajausnäkymä suunnitellaan erikseen.";
+ $("#related").innerHTML=S.filter(s=>["valmennus","palkkatuki","opiskelu"].includes(s.id)).map(card).join("");
+ const fl=S.filter(s=>fav.has(s.id));
+ $("#favCards").innerHTML=fl.map(card).join(""); $("#favEmpty").hidden=fl.length>0;
+ $("#favSub").textContent=fl.length?(expert?`${fl.length} palvelua. Suosikit tallentuvat käyttäjätunnukseesi ja näkyvät kaikilla laitteillasi.`:`${fl.length} palvelua. Suosikit tallentuvat tähän selaimeen.`):"";
+ const kl=S.filter(s=>kori.has(s.id));
+ $("#koriList").innerHTML=kl.map(s=>`<div class="ditem"><span class="ms" style="color:var(--green-dark)">check_circle</span><div style="flex:1"><a href="#palvelu">${s.n}</a><small>${s.c}</small></div><button class="ibtn" data-kori="${s.id}" aria-label="Poista ${s.n} korista"><span class="ms">close</span></button></div>`).join("");
+ $("#koriEmpty").hidden=kl.length>0; $("#koriNote").hidden=!kl.length;
+ $("#koriIntro").textContent=expert?"Kokoa palvelut asiakastapaamisen tueksi. Voit näyttää listan asiakkaalle ja lähettää sen linkkinä.":"Kokoa kiinnostavat palvelut ja ota lista mukaan, kun olet yhteydessä asiantuntijaan.";
+ sync();document.querySelectorAll('.ms').forEach(i=>i.setAttribute('aria-hidden','true'));
+}
+function sync(){
+ document.querySelectorAll("[data-fav]").forEach(b=>{const on=fav.has(b.dataset.fav);b.setAttribute("aria-pressed",on);const t=b.querySelector(".t");if(t)t.textContent=b.classList.contains("btn")?(on?"Lisätty suosikkeihin":"Lisää suosikkeihin"):(on?"Suosikeissa":"Suosikki");b.querySelector(".ms").classList.toggle("fill",on)});
+ document.querySelectorAll("[data-kori]").forEach(b=>{if(b.closest("#koriList"))return;const on=kori.has(b.dataset.kori);b.setAttribute("aria-pressed",on);const t=b.querySelector(".t"),i=b.querySelector(".ms");if(t)t.textContent=on?"Korissa":"Lisää koriin";i.textContent=on?"shopping_basket":"add_shopping_cart"});
+ [["#favCount",fav.size],["#koriCount",kori.size]].forEach(([s,n])=>{$(s).textContent=n;$(s).dataset.n=n});
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+document.addEventListener("click",e=>{
+ const f=e.target.closest("[data-fav]"),k=e.target.closest("[data-kori]"),nb=e.target.closest(".nb");
+ if(nb){e.preventDefault();e.stopPropagation();showNote(+nb.dataset.go);return}
+ if(f){const id=f.dataset.fav,n=S.find(s=>s.id===id).n;fav.has(id)?(fav.delete(id),toast(n+" poistettu suosikeista")):(fav.add(id),toast(n+" lisätty suosikkeihin"));render()}
+ if(k){const id=k.dataset.kori,n=S.find(s=>s.id===id).n;kori.has(id)?(kori.delete(id),toast(n+" poistettu korista")):(kori.add(id),toast(n+" lisätty koriin"));render()}
+});
+// chips & topics
+$("#chips").innerHTML=CH.map(([i,l,t])=>`<button class="chip" aria-pressed="false" data-t="${t}"><span class="ms">${i}</span>${l}</button>`).join("");
+$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const on=c.getAttribute("aria-pressed")!=="true";c.setAttribute("aria-pressed",on);on?chips.add(c.dataset.t):chips.delete(c.dataset.t);render()});
+const TI=["work","school","handyman","accessibility_new","storefront","translate"];
+$("#topics").innerHTML=TP.map(([h,p],i)=>`<a class="topic" href="#haku"><span class="ms">${TI[i]}</span><h3>${h}</h3><p>${p}</p><span class="ms arr">arrow_forward</span></a>`).join("");
+$("#svcList").innerHTML=S.map(s=>`<option value="${s.n}">`).join("");
+// drawer
+const dr=$("#kori"),sc=$("#scrim");let lastF;
+function openK(){lastF=document.activeElement;dr.classList.add("open");sc.classList.add("open");dr.setAttribute("aria-hidden","false");$("#closeKori").focus()}
+function closeK(){dr.classList.remove("open");sc.classList.remove("open");dr.setAttribute("aria-hidden","true");lastF&&lastF.focus()}
+$("#openKori").onclick=openK;$("#closeKori").onclick=closeK;sc.onclick=closeK;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))closeK()});
+$("#clearKori").onclick=()=>{kori.clear();render();toast("Kori tyhjennetty")};
+$("#shareKori").onclick=()=>{toast(kori.size?"Linkki kopioitu (prototyyppi)":"Lisää ensin palveluita koriin")};
+// language menu
+$("#langBtn").onclick=()=>{const m=$("#langMenu"),o=m.hidden;m.hidden=!o;$("#langBtn").setAttribute("aria-expanded",o)};
+document.addEventListener("click",e=>{if(!e.target.closest(".langsel")){$("#langMenu").hidden=true;$("#langBtn").setAttribute("aria-expanded","false")}});
+// expert
+$("#loginBtn").onclick=()=>{expert=!expert;$("#expertbar").hidden=!expert;$("#loginLbl").textContent=expert?"Kirjaudu ulos":"Kirjaudu";$("#loginBtn").setAttribute("aria-label",expert?"Kirjaudu ulos":"Kirjaudu asiantuntijana");applyExpert();render();toast(expert?"Asiantuntijanäkymä (simuloitu kirjautuminen)":"Julkinen näkymä")};
+$("#hideExpert").onchange=applyExpert;
+function applyExpert(){document.querySelectorAll("[data-expert]").forEach(el=>el.hidden=!expert||$("#hideExpert").checked)}
+// router
+function route(){const v=(location.hash||"#etusivu").slice(1);const views=["etusivu","haku","palvelu","suosikit"];if(!views.includes(v))return;document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!==v);window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+// notes
+function showNote(i){const p=$("#notepanel");p.innerHTML=`<button class="ibtn" style="float:right;padding:2px 8px" onclick="this.parentNode.classList.remove('open')" aria-label="Sulje kommentti">✕</button><p class="k">${i} / ${NOTES.length} · ${NOTES[i-1][1]}</p><h3>${NOTES[i-1][0]}</h3><p>${NOTES[i-1][2]}</p><p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${NOTES.map((n,j)=>n[0]?`<button class="ibtn" style="padding:4px 10px" onclick="showNote(${j+1})"${j+1===i?' aria-current="true"':''}>${j+1}</button>`:"").join("")}</p><p style="font-size:13px;color:#555">Keltainen numero näkymässä = kommentti. Merkinnät: <span class="tag t-core">Core</span><span class="tag t-custom">Custom</span><span class="tag t-lisa">Lisätyö</span><span class="tag t-visio">Visio</span></p>`;document.body.classList.add("notes");p.classList.add("open")}
+NOTES[4]=["Lisää koriin","Visio","Kori-painike kortissa ja palvelusivulla. Ks. kommentti 10."];
+$("#notesBtn").onclick=()=>{const on=document.body.classList.toggle("notes");$("#notepanel").classList.remove("open");$("#notesBtn").setAttribute("aria-expanded",on)};
+// password gate (prototyyppi; ei tietoturvaratkaisu)
+(function(){
+const H="e83ebdddd8f5b551a302c15803008432342319e9e654fcf41ac4e8d2d40714b5";
+function sha256(str){const K=[],H0=[];let n=2,c=0;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i===0)return false;return true};const f=x=>(x-Math.floor(x))*4294967296|0;while(c<64){if(isP(n)){if(c<8)H0[c]=f(Math.pow(n,1/2));K[c++]=f(Math.pow(n,1/3))}n++}
+const b=unescape(encodeURIComponent(str));const w=[];const l=b.length*8;for(let i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+const h=H0.slice();for(let j=0;j<w.length;j+=16){const W=[];let [a,bb,cc,d,e,ff,g,hh]=h;for(let i=0;i<64;i++){if(i<16)W[i]=w[j+i]|0;else{const x=W[i-15],y=W[i-2];W[i]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16])|0}
+const t1=(hh+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&ff)^(~e&g))+K[i]+W[i])|0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&bb)^(a&cc)^(bb&cc)))|0;hh=g;g=ff;ff=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}
+h[0]=h[0]+a|0;h[1]=h[1]+bb|0;h[2]=h[2]+cc|0;h[3]=h[3]+d|0;h[4]=h[4]+e|0;h[5]=h[5]+ff|0;h[6]=h[6]+g|0;h[7]=h[7]+hh|0}
+return h.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}
+const root=document.documentElement;
+if(root.classList.contains("locked"))setTimeout(()=>document.getElementById("gatePw").focus(),50);
+document.getElementById("gateForm").addEventListener("submit",e=>{e.preventDefault();
+ const v=document.getElementById("gatePw").value;
+ if(sha256(v)===H){root.classList.remove("locked");try{sessionStorage.setItem("ph-ok","1")}catch(_){}document.getElementById("main").focus&&window.scrollTo(0,0)}
+ else{document.getElementById("gateErr").textContent="Salasana ei ole oikein. Tarkista isot ja pienet kirjaimet.";document.getElementById("gatePw").select()}
+});})();
+render();route();document.querySelectorAll('.ms').forEach(i=>i.setAttribute('aria-hidden','true'));
+</script>
+</body>
+</html>
